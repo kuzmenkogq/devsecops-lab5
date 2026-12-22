@@ -1,4 +1,9 @@
 FROM python:3.12-slim-trixie
+
+RUN apt-get update \
+    && apt-get upgrade -y \
+    && rm -rf /var/lib/apt/lists/*
+
 WORKDIR /opt/orderapi
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 ORDER_DB=/data/orders.sqlite3
 COPY requirements.txt .
